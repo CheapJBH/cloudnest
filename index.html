@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>Cloudnest</title>
 <style>
-:root{--bg:#191919;--side:#1f1f1f;--panel:#242424;--panel2:#2b2b2b;--line:#333333;--fg:#e6e6e6;--dim:#9a9a9a;--faint:#6e6e6e;--acc:#e6e6e6;--accfg:#191919;--ok:#8a8a8a;--warn:#d9a441;--danger:#e05a54}
-@media(prefers-color-scheme:light){:root{--bg:#ffffff;--side:#fbfbfa;--panel:#f7f7f5;--panel2:#f1f1ef;--line:#e8e8e6;--fg:#37352f;--dim:#787774;--faint:#a5a29d;--acc:#37352f;--accfg:#ffffff;--ok:#787774;--warn:#c98a1a;--danger:#d44c47}}
+:root{--bg:#f5f7fa;--side:#ffffff;--panel:#ffffff;--panel2:#f2f4f8;--line:#e5e8ee;--fg:#1f2937;--dim:#6b7280;--faint:#9ca3af;--acc:#2563eb;--accfg:#ffffff;--ok:#10b981;--warn:#f59e0b;--danger:#ef4444}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--side:#111827;--panel:#151f31;--panel2:#1c2638;--line:#26334a;--fg:#e5e7eb;--dim:#9ca3af;--faint:#6b7280;--acc:#3b82f6;--accfg:#ffffff;--ok:#34d399;--warn:#fbbf24;--danger:#f87171}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif}
@@ -14,19 +16,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 input{font:inherit;color:inherit}
 .app{display:flex;height:100vh;height:100dvh}
 /* sidebar */
-.side{width:224px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px}
+.side{width:224px;flex:none;background:var(--side);border-right:1px solid var(--line);box-shadow:1px 0 0 rgba(16,24,40,.02);display:flex;flex-direction:column;padding:14px 10px}
 .logo{display:flex;align-items:center;gap:9px;padding:2px 8px 18px}
-.mark{width:28px;height:28px;border-radius:9px;background:var(--fg);display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--bg);letter-spacing:.2px}
+.mark{width:28px;height:28px;border-radius:9px;background:var(--acc);display:grid;place-items:center;font-weight:600;font-size:13px;color:#fff;letter-spacing:.2px}
 .logo b{font-size:15px;letter-spacing:-.2px}
 .logo i{display:block;font-style:normal;font-size:10.5px;color:var(--faint);margin-top:1px}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--dim);font-size:13.5px;text-align:left}
 .nav button:hover{background:var(--panel2);color:var(--fg)}
-.nav button.on{background:var(--panel2);color:var(--fg)}
+.nav button.on{background:rgba(37,99,235,.09);color:var(--acc)}
 .nav .ic{width:18px;text-align:center;font-size:14px;opacity:.9}
 .sep{height:1px;background:var(--line);margin:10px 8px}
 .grp{font-size:10.5px;color:var(--faint);letter-spacing:.6px;padding:2px 10px 6px;text-transform:uppercase}
 .quota{margin-top:auto;padding:10px 8px 2px;font-size:11.5px;color:var(--faint)}
+.side-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 2px;font-size:11.5px;color:var(--faint)}
+.side-foot button{color:var(--faint);font-size:11.5px}
+.side-foot button:hover{color:var(--danger)}
 .qbar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:7px}
 .qbar i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
 .qmeta{display:flex;justify-content:space-between;margin-top:6px}
@@ -56,7 +61,7 @@ input{font:inherit;color:inherit}
 .rows{display:flex;flex-direction:column}
 .row{display:grid;grid-template-columns:26px 1fr 92px 118px 68px;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;cursor:default}
 .row:hover{background:var(--panel)}
-.row.sel{background:var(--panel2)}
+.row.sel{background:rgba(37,99,235,.07)}
 .hd{color:var(--faint);font-size:11px;padding:4px 10px;border-bottom:1px solid var(--line);margin-bottom:3px;position:sticky;top:-10px;background:var(--bg);z-index:2}
 .fname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;display:flex;align-items:center;gap:6px}
 .fic{width:24px;height:24px;display:grid;place-items:center;flex:none;color:var(--dim)}
@@ -112,7 +117,7 @@ input{font:inherit;color:inherit}
 .toast.on{opacity:1}
 /* login */
 .login{height:100vh;height:100dvh;display:grid;place-items:center;padding:24px}
-.card{width:100%;max-width:336px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 24px}
+.card{width:100%;max-width:336px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 24px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)}
 .card .mark{width:34px;height:34px;border-radius:10px;font-size:16px;margin-bottom:18px}
 .card h1{font-size:19px;margin:0 0 4px}
 .card p{color:var(--dim);font-size:12.5px;margin:0 0 20px}
@@ -192,11 +197,13 @@ const F = { size(n){ if(n==null)return ""; const u=["B","KB","MB","GB","TB"]; le
     if(/\.(apk|exe|dmg|iso)$/.test(n)) return ICON("archive",18); return ICON("file",18); } };
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let toastT; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2200); }
-async function api(url, opt){ const r = await fetch(url, { headers: {"Content-Type":"application/json"}, credentials:"same-origin", ...opt }); if(r.status===401){ renderLogin(); throw new Error("unauth"); } return r; }
+const TOKEN = () => localStorage.getItem("cn_token") || "";
+const AUTH = () => { const t = TOKEN(); return t ? {"Authorization": "Bearer " + t} : {}; };
+async function api(url, opt){ const o = { headers: {"Content-Type":"application/json", ...AUTH()}, credentials:"same-origin", ...opt }; const r = await fetch(url, o); if(r.status===401){ renderLogin(); throw new Error("unauth"); } return r; }
 
 /* ---------- login ---------- */
 function renderLogin(err){
-  document.body.innerHTML = `<div class="login"><div class="card">
+  $("#root").innerHTML = `<div class="login"><div class="card">
     <div class="mark">C</div><h1>Cloudnest</h1><p>登录后管理你的文件</p>
     <input id="un" placeholder="用户名" value="jbh" autocomplete="username">
     <div class="pww"><input id="pw" type="password" placeholder="密码" autocomplete="current-password"><button id="eye" type="button" title="显示密码">${ICON("eye",16)}</button></div>
@@ -211,6 +218,7 @@ function renderLogin(err){
       const r = await fetch("/api/auth/login", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ username: un, password: pw }) });
       const d = await r.json();
       if (!r.ok) { $("#err").textContent = "密码不对（用户名 " + un + "）"; return; }
+      if (d.token) localStorage.setItem("cn_token", d.token);
       location.reload();
     } catch(e) { $("#err").textContent = "网络错误"; }
   };
@@ -221,14 +229,18 @@ function renderLogin(err){
 /* ---------- boot ---------- */
 async function boot(){
   try {
-    const r = await fetch("/api/auth/me"); const d = await r.json();
+    const h = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+    if (h.get("t")) { localStorage.setItem("cn_token", h.get("t")); history.replaceState(null, "", location.pathname); }
+    const r = await fetch("/api/auth/me", { headers: AUTH(), credentials: "same-origin" });
+    if (!r.ok) return renderLogin("服务器返回 " + r.status);
+    const d = await r.json();
     if (!d.user) return renderLogin();
     S.user = d.user; renderApp(); refreshQuota(); load();
-  } catch(e) { renderLogin("连接失败"); }
+  } catch(e) { renderLogin("连接失败：" + ((e && e.message) || "网络错误") + "，点这里重试".replace("，点这里重试","")); }
 }
 
 function renderApp(){
-  document.body.innerHTML = `
+  $("#root").innerHTML = `
   <div class="app">
     <aside class="side" id="side">
       <div class="logo"><div class="mark">C</div><div><b>Cloudnest</b><i>完整网盘 · 自建</i></div></div>
@@ -241,6 +253,7 @@ function renderApp(){
       <div class="grp">外部盘</div>
       <div class="nav" id="navExt"></div>
       <div class="quota"><div class="qmeta"><span>存储空间</span><span id="qText">—</span></div><div class="qbar"><i id="qBar" style="width:0"></i></div></div>
+      <div class="side-foot"><span>jbh</span><button id="logout">退出登录</button></div>
     </aside>
     <section class="main">
       <div class="top">
@@ -267,6 +280,11 @@ function renderApp(){
   qi.oninput = () => { if(!qi.value){ S.q=""; load(); } };
   document.querySelectorAll(".qmeta").forEach(()=>{});
   $("#dockClose").onclick = () => $("#dock").classList.remove("on");
+  $("#logout").onclick = async () => {
+    try { await fetch("/api/auth/logout", { method: "POST", headers: AUTH() }); } catch(e) {}
+    localStorage.removeItem("cn_token"); document.cookie = "sd=; Path=/; Max-Age=0";
+    renderLogin();
+  };
   $("#ovClose").onclick = closePreview;
   $("#ov").onclick = e => { if(e.target.id==="ov") closePreview(); };
   $("#modal").onclick = e => { if(e.target.id==="modal") closeModal(); };
@@ -289,7 +307,7 @@ const SOURCES = { cloudreve:{name:"Cloudreve"}, nextcloud:{name:"Nextcloud"} };
 
 async function refreshQuota(){
   try {
-    const r = await fetch("/api/storage"); const d = await r.json();
+    const r = await fetch("/api/storage", { headers: AUTH() }); const d = await r.json();
     const pct = Math.min(100, d.used / d.total * 100);
     if ($("#qText")) $("#qText").textContent = F.size(d.used) + " / " + F.size(d.total);
     if ($("#qBar")) $("#qBar").style.width = pct.toFixed(1) + "%";
