@@ -1,0 +1,11 @@
+services:
+  cloudnest:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "5212:5212"
+    volumes:
+      - ./data:/data
+    environment:
+      CLOUDNEST_ADMIN_PASSWORD: "change-me"
+      CLOUDNEST_BASE_URL: "http://localhost:5212"

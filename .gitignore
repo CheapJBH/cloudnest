@@ -1,0 +1,11 @@
+files/
+trash/
+data.db
+data.db-shm
+data.db-wal
+.secret
+.initial-admin-password
+config.json
+__pycache__/
+*.pyc
+.DS_Store
