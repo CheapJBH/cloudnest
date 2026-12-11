@@ -119,6 +119,10 @@ input{font:inherit;color:inherit}
 .card input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);outline:none;font-size:14px;margin-bottom:10px}
 .card input:focus{border-color:var(--acc)}
 .card .btn{width:100%;justify-content:center;padding:11px;font-size:14px;margin-top:4px}
+.pww{position:relative;margin-bottom:10px}
+.pww input{margin-bottom:0;padding-right:38px}
+.pww button{position:absolute;right:5px;top:50%;transform:translateY(-50%);padding:4px;color:var(--faint);display:grid;place-items:center}
+.pww button:hover{color:var(--fg)}
 .err{color:var(--danger);font-size:12px;margin-top:10px;min-height:15px}
 /* mobile */
 .hamb{display:none}
@@ -171,7 +175,8 @@ const ICON = (name, size = 16) => {
     server:'<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>',
     refresh:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-    restore:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>'
+    restore:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+    eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'
   };
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P[name]||P.file}</svg>`;
 };
@@ -194,17 +199,22 @@ function renderLogin(err){
   document.body.innerHTML = `<div class="login"><div class="card">
     <div class="mark">C</div><h1>Cloudnest</h1><p>登录后管理你的文件</p>
     <input id="un" placeholder="用户名" value="jbh" autocomplete="username">
-    <input id="pw" type="password" placeholder="密码" autocomplete="current-password">
+    <div class="pww"><input id="pw" type="password" placeholder="密码" autocomplete="current-password"><button id="eye" type="button" title="显示密码">${ICON("eye",16)}</button></div>
     <button class="btn pri" id="go">登录</button><div class="err" id="err">${esc(err||"")}</div>
   </div></div>`;
   const go = async () => {
+    const un = $("#un").value.trim();
+    const pw = $("#pw").value;
+    if (!un) { $("#err").textContent = "请填写用户名"; $("#un").focus(); return; }
+    if (!pw) { $("#err").textContent = "请填写密码"; $("#pw").focus(); return; }
     try {
-      const r = await fetch("/api/auth/login", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ username: $("#un").value.trim(), password: $("#pw").value }) });
+      const r = await fetch("/api/auth/login", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ username: un, password: pw }) });
       const d = await r.json();
-      if (!r.ok) { $("#err").textContent = d.error || "登录失败"; return; }
+      if (!r.ok) { $("#err").textContent = "密码不对（用户名 " + un + "）"; return; }
       location.reload();
     } catch(e) { $("#err").textContent = "网络错误"; }
   };
+  $("#eye").onclick = () => { const p = $("#pw"); p.type = p.type === "password" ? "text" : "password"; p.focus(); };
   $("#go").onclick = go; $("#pw").onkeydown = e => { if(e.key==="Enter") go(); };
 }
 
